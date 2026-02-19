@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Boilerplate - Home</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+          Cantarell, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .container {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        padding: 40px;
+        max-width: 600px;
+        width: 100%;
+      }
+      h1 {
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 2.5em;
+      }
+      .subtitle {
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 1.1em;
+      }
+      .info {
+        background: #f8f9fa;
+        border-left: 4px solid #667eea;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 5px;
+      }
+      .user-info {
+        margin: 20px 0;
+        padding: 20px;
+        background: #e8f5e9;
+        border-radius: 8px;
+      }
+      .user-info strong {
+        color: #2e7d32;
+      }
+      .buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background: #667eea;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      .btn:hover {
+        background: #5568d3;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+      .btn-secondary {
+        background: #6c757d;
+      }
+      .btn-secondary:hover {
+        background: #5a6268;
+      }
+      .btn-danger {
+        background: #dc3545;
+      }
+      .btn-danger:hover {
+        background: #c82333;
+      }
+      .features {
+        margin-top: 30px;
+      }
+      .feature-item {
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+      }
+      .feature-item:last-child {
+        border-bottom: none;
+      }
+      .feature-item::before {
+        content: "\2713 ";
+        color: #667eea;
+        font-weight: bold;
+        margin-right: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Boilerplate</h1>
+      <p class="subtitle">Django + PostgreSQL + Docker + Allauth</p>
+
+      {% if user.is_authenticated %}
+      <div class="user-info">
+        <p><strong>Welcome, {{ user.email }}!</strong></p>
+        <p>You are signed in.</p>
+      </div>
+      <div class="buttons">
+        <a href="{% url 'admin:index' %}" class="btn">Admin Panel</a>
+        <a href="{% url 'account_email' %}" class="btn btn-secondary">Manage Email</a>
+        <a href="{% url 'account_logout' %}" class="btn btn-danger">Sign Out</a>
+      </div>
+      {% else %}
+      <div class="info">
+        <p><strong>Welcome!</strong></p>
+        <p>This is the Django backend home page with django-allauth authentication.</p>
+      </div>
+      <div class="buttons">
+        <a href="{% url 'account_login' %}" class="btn">Sign In</a>
+        <a href="{% url 'account_signup' %}" class="btn btn-secondary">Sign Up</a>
+        <a href="{% url 'admin:index' %}" class="btn btn-secondary">Admin Panel</a>
+      </div>
+      {% endif %}
+
+      <div class="features">
+        <h3 style="margin-bottom: 15px; color: #333">Features:</h3>
+        <div class="feature-item">Django 5 - modern web framework</div>
+        <div class="feature-item">PostgreSQL 16 - reliable database</div>
+        <div class="feature-item">django-allauth - full authentication system</div>
+        <div class="feature-item">Docker & Docker Compose - easy deployment</div>
+        <div class="feature-item">Poetry - dependency management</div>
+      </div>
+    </div>
+  </body>
+</html>

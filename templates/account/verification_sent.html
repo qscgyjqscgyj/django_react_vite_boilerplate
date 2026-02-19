@@ -1,0 +1,28 @@
+{% extends "account/base.html" %}
+
+{% block head_title %}Verify Your Email{% endblock %}
+
+{% block content %}
+<h2>Verify Your Email</h2>
+
+<div class="message info">
+  <p><strong>Verification required</strong></p>
+  <p>We've sent a confirmation email to <strong>{{ user.email }}</strong>.</p>
+  <p>Please check your inbox and click the link in the email.</p>
+</div>
+
+<div class="message" style="background: #fff3cd; border-left: 4px solid #ffc107; color: #856404;">
+  <p><strong>Didn't receive the email?</strong></p>
+  <ul style="margin-top: 8px; padding-left: 20px;">
+    <li>Check your Spam or Promotions folder</li>
+    <li>Make sure the email address is correct</li>
+    <li>Wait a few minutes — delivery may take some time</li>
+  </ul>
+</div>
+
+<div class="links">
+  <p>
+    <a href="{% url 'home' %}">Back to home</a>
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "account/base.html" %}
+
+{% block head_title %}Sign Out{% endblock %}
+
+{% block content %}
+<h2>Sign Out</h2>
+
+<p>Are you sure you want to sign out?</p>
+
+<form method="post" action="{% url 'account_logout' %}">
+  {% csrf_token %}
+  <button type="submit" class="btn">Yes, sign out</button>
+</form>
+
+<div class="links">
+  <p>
+    <a href="{% url 'home' %}">Cancel and go back</a>
+  </p>
+</div>
+{% endblock %}
